@@ -111,6 +111,32 @@ python3 -m sync_drive.fast_trash
 
 ---
 
+## iCloud Foto's naar een NAS of map (`sync_drive.icloud_photos`)
+
+Kopieert de originelen uit iCloud Foto's naar `JAAR/MAAND` in een bestaande map.
+Alleen toevoegen: niets wordt overschreven of verwijderd, in iCloud wordt niets
+gewijzigd. Vraagt Python 3.10+ en een recente `pyicloud`.
+
+```bash
+pip install -U pyicloud python-dotenv
+python3 -m sync_drive.icloud_photos /Volumes/fotos/icloud --dry-run     # tellen
+python3 -m sync_drive.icloud_photos /Volumes/fotos/icloud --limit 20    # proberen
+python3 -m sync_drive.icloud_photos /Volumes/fotos/icloud               # alles
+```
+
+`APPLE_ID` komt uit `.env` of `--apple-id`; het wachtwoord wordt gevraagd. Na
+afbreken gewoon opnieuw starten. Mislukte items staan in
+`.icloud_cache/icloud_photos_fouten.txt`.
+
+Komt niet mee: bewerkte versies, verborgen en recent verwijderde foto's, gedeelde
+albums en albumindeling. `pyicloud` is geen officiële Apple-koppeling. Geavanceerde
+gegevensbescherming moet uit staan. Voor een eerste volledige kopie is de export
+via privacy.apple.com de basis; dit is voor het bijhouden daarna.
+
+Testen (zonder in te loggen): `python3 -m unittest discover -s tests -t .`
+
+---
+
 ## Generic CLI Usage (`sync_drive.cli`)
 
 You can run individual sync and transfer tasks between any pair of services:
